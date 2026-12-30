@@ -1,55 +1,38 @@
 # Grey Chair HVAC
 
-A Vite + React marketing site for HVAC/plumbing/electrical services, with an AI-powered troubleshooting helper backed by Google Gemini.
+Website for a Cincinnati heating, cooling, plumbing and electrical business, with a troubleshooting helper.
 
-## Tech stack
+<p align="center"><img src="docs/screenshot.png" width="760" alt="Home page of Grey Chair HVAC"></p>
 
-- React 19 + TypeScript
-- Vite 6
-- Google Gemini via `@google/genai`
+## Run it
 
-## Run locally
-
-**Prerequisites:** Node.js (recommended: 18+)
-
-1. Install dependencies:
+You need Node.js 18 or newer.
 
 ```bash
+git clone https://github.com/grey-chair-dev/greychair-hvac.git
+cd greychair-hvac
 npm install
-```
-
-2. Create a `.env.local` file (this repo ignores `*.local`) and set your Gemini key:
-
-```bash
-GEMINI_API_KEY=your_key_here
-```
-
-3. Start the dev server:
-
-```bash
 npm run dev
 ```
 
-The app will be available on `http://localhost:3000` (configured in `vite.config.ts`).
+Open <http://localhost:3000>.
 
-## Environment variables
-
-- `GEMINI_API_KEY`: Used by the client-side troubleshooter (`services/geminiService.ts`).
-
-**Note:** This project currently injects the key into the browser bundle via Vite `define`. For production use, prefer moving Gemini calls to a server/API route so the key is not exposed to end users.
-
-## Scripts
-
-- `npm run dev`: Start Vite dev server
-- `npm run build`: Production build to `dist/`
-- `npm run preview`: Serve the production build locally
-
-## Deploy
-
-Build with:
+Optional: to try the AI troubleshooter, create `.env.local` with:
 
 ```bash
-npm run build
+VITE_GEMINI_API_KEY=your_key_here
 ```
 
-Deploy the `dist/` directory to your static host (Netlify/Vercel/Cloudflare Pages/S3, etc.). If your host requires it, configure SPA routing to rewrite all routes to `index.html`.
+`npm run build` writes the static site to `dist/`, and `npm run preview` serves that build.
+
+## What is in it
+
+Service pages for heating, cooling, plumbing, electrical and generators, plus about, contact, financing and a maintenance plan.
+
+Built with React, TypeScript and Vite.
+
+## Before you publish
+
+- **Phone numbers are 555 placeholders.** Replace them.
+- **Forms do not send anything.** Submitting only updates the page. Connect them to a form service or a server first.
+- **The Gemini key ends up in the browser bundle.** Anyone can read it from the deployed site. Move the call behind a server, or restrict the key, before publishing.
